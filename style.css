@@ -6,7 +6,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex San
 a{text-decoration:none;color:inherit}
 button,input,textarea,select{font:inherit}
 header{height:76px;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100% - 1120px)/2),5%);position:sticky;top:0;z-index:20}
-.brand{display:flex;gap:11px;align-items:center}.brand>span{background:var(--navy);color:var(--gold);border-radius:14px;width:44px;height:44px;display:grid;place-items:center;font-size:27px}.brand b{font-size:16px;font-weight:700;line-height:1.4}.brand small{display:block;color:#87939b;font-size:10px;font-weight:400}
+.brand{display:flex;gap:11px;align-items:center}.brand>img{width:54px;height:54px;object-fit:contain;border-radius:50%;flex:0 0 54px}.brand b{font-size:16px;font-weight:700;line-height:1.4}.brand small{display:block;color:#87939b;font-size:10px;font-weight:400}
 nav{display:flex;align-items:center;gap:24px;font-size:12px;color:#627481}nav a:hover{color:var(--gold)}
 .header-link,.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:white;border-radius:10px;padding:10px 17px;font-size:12px;transition:.2s}.header-link:hover,.cta:hover{background:var(--navy2);transform:translateY(-1px)}
 main{overflow:hidden}
