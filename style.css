@@ -73,3 +73,13 @@ button{cursor:pointer;border:1px solid #dbe3e7;background:white;border-radius:9p
 .topic-content small{font-size:10px;line-height:1.8}
 @media(max-width:800px){.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media(max-width:560px){.categories{grid-template-columns:1fr;gap:12px}.topic{border-radius:12px}.topic-image{aspect-ratio:16/9;max-height:190px}.topic-content{padding:9px 10px 11px}.topic-content strong{font-size:11px}.topic-content small{font-size:9px;line-height:1.7}}
+
+
+/* Matching illustrations for daily guides and extra health topics */
+.guide-card{padding:0;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.guide-image{display:block;width:100%;aspect-ratio:16/9;max-height:190px;object-fit:cover;background:#edf3f2}
+.guide-card>span,.guide-card>h3,.guide-card>p{margin-inline:18px}
+.guide-card>span{margin-top:15px}
+.guide-card>h3{margin-top:6px;margin-bottom:6px}
+.guide-card>p{margin-bottom:18px}
+@media(max-width:560px){.guide-grid{grid-template-columns:1fr;gap:13px}.guide-image{aspect-ratio:16/9;max-height:175px}.guide-card>span,.guide-card>h3,.guide-card>p{margin-inline:14px}.guide-card>span{margin-top:12px}.guide-card>p{margin-bottom:15px}}
