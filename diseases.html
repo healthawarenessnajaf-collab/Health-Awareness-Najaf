@@ -1,10 +1,33 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b2438"><title>دليل الأمراض المعدية | منصة الوعي الصحي</title><link rel="stylesheet" href="style.css"><style>
-.guide-hero{background:linear-gradient(125deg,#10364d,#0b293d);color:#fff;padding:38px max(calc((100% - 1050px)/2),5%)}.guide-hero h1{font-size:32px;margin:8px 0}.guide-hero p{color:#d3dfe5;max-width:760px;font-size:13px;line-height:2}
-.disease-wrap{max-width:1050px;margin:auto;padding:35px 5% 60px}.disease-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}.disease-nav a{background:white;border:1px solid #e2e9ed;padding:9px 13px;border-radius:9px;font-size:11px}.disease-card{background:white;border:1px solid #e3eaee;border-radius:16px;padding:23px;margin:15px 0;scroll-margin-top:90px}.disease-card h2{color:#10364d;font-size:21px;margin:3px 0 10px}.disease-card h3{font-size:14px;margin:18px 0 5px;color:#183447}.disease-card p,.disease-card li{font-size:13px;line-height:2;color:#586c78}.disease-card ul{padding-right:22px;margin:6px 0}.alert{background:#fff3f1;border-right:4px solid #b84c42;border-radius:9px;padding:13px 15px;color:#78352e;font-size:12px;line-height:2;margin:13px 0}.note{background:#f2f7f8;border-right:4px solid #c6a45d;border-radius:9px;padding:13px 15px;font-size:12px;line-height:2;color:#49616e}.source-list a{color:#9b783a;text-decoration:underline}.backlink{display:inline-block;margin-top:18px;color:#d6bb7c;font-size:12px}
-@media(max-width:560px){.guide-hero{padding:30px 5%}.guide-hero h1{font-size:25px}.disease-wrap{padding:25px 4% 45px}.disease-card{padding:17px}.disease-card h2{font-size:18px}}
+:root{--d-navy:#10364d;--d-deep:#0b293d;--d-gold:#c6a45d;--d-ink:#183447;--d-muted:#687d89;--d-line:#e4ebee;--d-bg:#f4f7f8}
+body{background:var(--d-bg);color:var(--d-ink)}
+header{height:76px;padding:0 max(calc((100% - 1120px)/2),5%);box-shadow:0 5px 22px #102d4308}
+.brand>img{width:48px;height:48px;object-fit:contain;border-radius:50%}
+.guide-hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 15%,#2b6175 0,transparent 34%),linear-gradient(125deg,var(--d-navy),var(--d-deep));padding:54px max(calc((100% - 1050px)/2),5%) 48px;color:#fff}
+.guide-hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff20;border-radius:50%;left:8%;top:-180px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
+.guide-hero>*{position:relative;z-index:1}.guide-hero .eyebrow{color:#e4c783}.guide-hero h1{font-size:clamp(27px,4vw,39px);line-height:1.5;margin:9px 0}.guide-hero p{color:#d3dfe5;max-width:760px;font-size:14px;line-height:2.1;margin:0}.backlink{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:#e4c783;font-size:12px}
+.disease-wrap{max-width:1050px;margin:auto;padding:30px 5% 65px}
+.disease-nav{position:sticky;top:76px;z-index:10;display:flex;gap:9px;flex-wrap:wrap;margin:0 -1px 24px;padding:12px 0;background:var(--d-bg);border-bottom:1px solid var(--d-line)}
+.disease-nav a{background:#fff;border:1px solid var(--d-line);padding:10px 16px;border-radius:999px;font-size:12px;font-weight:600;color:var(--d-navy);transition:.2s}
+.disease-nav a:hover,.disease-nav a:focus{background:var(--d-navy);border-color:var(--d-navy);color:#fff}
+.disease-card{background:#fff;border:1px solid var(--d-line);border-radius:18px;padding:27px 30px;margin:17px 0;scroll-margin-top:155px;box-shadow:0 8px 24px #16394b08}
+.disease-card[id]{border-top:3px solid var(--d-gold)}
+.disease-card>.eyebrow{display:inline-block;background:#f8f2e6;color:#92713b;padding:5px 11px;border-radius:999px;font-size:10px}
+.disease-card h2{color:var(--d-navy);font-size:23px;line-height:1.5;margin:10px 0 13px}
+.disease-card h3{font-size:15px;margin:22px 0 7px;color:var(--d-navy);display:flex;align-items:center;gap:9px}
+.disease-card h3:before{content:"";width:4px;height:17px;background:var(--d-gold);border-radius:5px}
+.disease-card p,.disease-card li{font-size:13px;line-height:2.15;color:#586c78}
+.disease-card ul{padding-right:23px;margin:7px 0}.disease-card li{padding-right:3px;margin:3px 0}
+.alert,.note{border-radius:12px;padding:15px 17px;font-size:12px;line-height:2.1;margin:16px 0}
+.alert{background:#fff4f2;border-right:4px solid #b84c42;color:#78352e}
+.note{background:#f1f6f7;border-right:4px solid var(--d-gold);color:#49616e}
+.source-list a{color:#9b783a;text-decoration:underline;text-underline-offset:3px}
+.source-list li{margin:8px 0}
+footer{background:#fff;border-top:1px solid var(--d-line)}
+@media(max-width:700px){header{height:68px;padding:0 4%}.brand>img{width:42px;height:42px}.guide-hero{padding:38px 5% 34px}.guide-hero h1{font-size:26px}.guide-hero p{font-size:12px}.disease-wrap{padding:20px 4% 45px}.disease-nav{top:68px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding:10px 0;scrollbar-width:none}.disease-nav::-webkit-scrollbar{display:none}.disease-nav a{flex:0 0 auto;padding:9px 14px;font-size:11px}.disease-card{padding:20px 17px;border-radius:14px;margin:13px 0;scroll-margin-top:130px}.disease-card h2{font-size:19px}.disease-card h3{font-size:14px;margin-top:19px}.disease-card p,.disease-card li{font-size:12px;line-height:2}.alert,.note{padding:12px 13px;font-size:11px}}
 </style></head><body>
-<header><a class="brand" href="index.html"><span>✚</span><b>الوعي الصحي<small>دائرة صحة النجف الأشرف</small></b></a><a class="header-link" href="index.html">العودة للرئيسية</a></header>
+<header><a class="brand" href="index.html"><img src="assets/logo.jpg" alt="شعار دائرة صحة النجف الأشرف"><b>الوعي الصحي<small>دائرة صحة النجف الأشرف</small></b></a><a class="header-link" href="index.html">العودة للرئيسية</a></header>
 <section class="guide-hero"><small class="eyebrow">دليل توعوي صحي</small><h1>دليل الأمراض المعدية والفيروسات</h1><p>معلومات مبسطة عن طرق انتقال العدوى، والأعراض الشائعة، والوقاية، ومتى يجب طلب الرعاية الطبية. هذه الصفحات للتثقيف العام ولا تغني عن تقييم الطبيب.</p><a class="backlink" href="index.html">← العودة إلى منصة الوعي الصحي</a></section>
 <main class="disease-wrap"><nav class="disease-nav"><a href="#flu">الإنفلونزا</a><a href="#covid">كوفيد-19</a><a href="#rsv">RSV</a><a href="#meningitis">التهاب السحايا</a></nav>
 <article class="disease-card" id="flu"><small class="eyebrow">01 / الفيروسات التنفسية</small><h2>الإنفلونزا الموسمية</h2><p>الإنفلونزا عدوى تنفسية يسببها فيروس الإنفلونزا، وقد تبدأ الأعراض بصورة مفاجئة. تختلف شدتها من شخص لآخر، وقد تكون أشد لدى الأطفال الصغار وكبار السن والحوامل ومن لديهم أمراض مزمنة.</p><h3>طرق الانتقال</h3><p>تنتقل غالباً عبر الجسيمات التنفسية التي تخرج عند السعال أو العطاس أو الكلام، كما يمكن أن تنتقل عبر الأيدي الملوثة ثم لمس العين أو الأنف أو الفم.</p><h3>الأعراض الشائعة</h3><ul><li>ارتفاع الحرارة أو الشعور بالقشعريرة.</li><li>السعال والتهاب الحلق وسيلان الأنف.</li><li>الصداع وآلام العضلات والتعب.</li></ul><h3>الوقاية والتعامل العام</h3><ul><li>أخذ لقاح الإنفلونزا الموسمي وفق إرشادات الجهات الصحية، خصوصاً للفئات الأكثر عرضة.</li><li>غسل اليدين، وتغطية الفم والأنف عند السعال أو العطاس.</li><li>تحسين تهوية الأماكن، وتجنب مخالطة الآخرين عند المرض والبقاء في المنزل قدر الإمكان.</li><li>عدم استخدام المضادات الحيوية لعلاج الفيروسات؛ يحدد الطبيب الحاجة إلى أي علاج.</li></ul><div class="alert"><b>اطلب تقييماً طبياً عاجلاً</b> عند صعوبة التنفس أو ألم الصدر أو تدهور الحالة، وخصوصاً لدى الأطفال والحوامل وكبار السن وأصحاب الأمراض المزمنة.</div><p class="note">المصدر: منظمة الصحة العالمية – الإنفلونزا الموسمية.</p></article>
