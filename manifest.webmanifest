@@ -1,19 +1,21 @@
 {
   "name": "منصة الوعي الصحي - دائرة صحة النجف الأشرف",
   "short_name": "الوعي الصحي",
+  "description": "منصة التوعية الصحية الرسمية في دائرة صحة النجف الأشرف",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f6f8f9",
-  "theme_color": "#064b2b",
+  "theme_color": "#10364d",
   "icons": [
     {
-      "src": "assets/logo.jpg?v=3",
-      "sizes": "192x192",
-      "type": "image/jpeg",
-      "purpose": "any"
+      "src": "assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
