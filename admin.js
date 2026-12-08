@@ -13,6 +13,8 @@ async function enter(user){
  if(!['admin','editor','medical_reviewer'].includes(currentRole)){await db.auth.signOut();msg($('#loginMessage'),'هذا الحساب غير مخوّل لدخول لوحة الإدارة.',true);return}
  $('#loginPanel').hidden=true;$('#dashboard').hidden=false;
  $('#userInfo').textContent=(user.email||'')+' · '+roleNames[currentRole];
+ $('#welcomeTitle').textContent=currentRole==='medical_reviewer'?'مساحة المراجع الطبي':'إدارة المحتوى الصحي';
+ $('#stats').hidden=currentRole==='medical_reviewer';
  $('#editorTab').hidden=currentRole==='medical_reviewer';$('#newArticleBtn').hidden=currentRole==='medical_reviewer';
  $('#editorPane').hidden=true;$('#reviewerWorkspace').hidden=currentRole!=='medical_reviewer';document.querySelector('.admin-workspace').hidden=currentRole==='medical_reviewer';$('.admin-help').hidden=currentRole==='medical_reviewer';await loadCategories();await loadArticles();
 }
@@ -48,10 +50,11 @@ async function openReviewerArticle(id){
  $('#reviewerArticleBody').textContent=data.body||'لا يوجد محتوى.';
  const cover=$('#reviewerCover');
  if(data.cover_image_path){const {data:img}=db.storage.from('health-media').getPublicUrl(data.cover_image_path);cover.src=img.publicUrl;cover.hidden=false}else{cover.removeAttribute('src');cover.hidden=true}
- $('#reviewerMessage').textContent='';$('#reviewerPreview').hidden=false;$('#reviewerPreview').scrollIntoView({behavior:'smooth',block:'start'});
+ $('#reviewerMessage').textContent='';$('#reviewerNotice').hidden=true;$('#reviewerPreview').hidden=false;$('#reviewerPreview').scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('#reviewerQueue').onclick=e=>{const b=e.target.closest('[data-review-open]');if(b)openReviewerArticle(b.dataset.reviewOpen)};
 $('#closeReviewerPreview').onclick=()=>{$('#reviewerPreview').hidden=true;activeReviewArticle=null};
+$('#reviewerRefresh').onclick=()=>loadArticles();
 $('#reviewerApprove').onclick=async()=>{
  if(!activeReviewArticle||activeReviewArticle.status!=='review')return;
  if(!confirm('تأكيد اعتماد هذه المادة طبياً؟ بعد الاعتماد تنتقل إلى المدير للنشر النهائي.'))return;
@@ -59,7 +62,7 @@ $('#reviewerApprove').onclick=async()=>{
  const {error}=await db.from('articles').update({status:'approved',reviewer_id:currentUser.id,reviewed_at:new Date().toISOString()}).eq('id',activeReviewArticle.id).eq('status','review');
  $('#reviewerApprove').disabled=false;
  if(error){$('#reviewerMessage').textContent='تعذر الاعتماد. تحقق من صلاحيات الحساب.';return}
- await loadArticles();$('#reviewerMessage').textContent='تم الاعتماد طبياً وإرسال المادة إلى المدير للنشر.';
+ await loadArticles();$('#reviewerNotice').textContent='تم اعتماد المادة طبياً وتحويلها إلى المدير للنشر النهائي.';$('#reviewerNotice').hidden=false;
 };
 
 function renderRows(){
