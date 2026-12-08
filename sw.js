@@ -1,4 +1,4 @@
-const CACHE_NAME='health-awareness-najaf-v2';
+const CACHE_NAME='health-awareness-najaf-v3';
 const CORE=['./','./index.html','./diseases.html','./style.css','./app.js','./config.js','./manifest.webmanifest','./assets/app-icon.svg','./assets/logo.jpg'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
