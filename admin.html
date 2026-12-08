@@ -1,9 +1,56 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#064b2b"><title>إدارة منصة الوعي الصحي</title><link rel="icon" href="assets/logo.jpg?v=3"><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script></head>
-<body class="admin-body"><header class="admin-header"><a class="brand" href="index.html"><img src="assets/logo.jpg?v=3" alt="شعار دائرة صحة النجف"><b>إدارة المنصة<small>منصة الوعي الصحي</small></b></a><a class="header-link" href="index.html">العودة للموقع</a></header>
-<main class="admin-wrap"><section id="loginPanel" class="admin-panel login-panel"><span class="admin-kicker">منطقة مخصصة للمخولين</span><h1>تسجيل الدخول</h1><p>استخدم حساب العمل المعتمد للوصول إلى لوحة الإدارة.</p><form id="loginForm"><label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" required></label><label>كلمة المرور<input id="password" type="password" autocomplete="current-password" required></label><button class="admin-primary" type="submit">دخول آمن</button><p id="loginMessage" class="admin-message" role="status"></p></form></section>
-<section id="dashboard" hidden><div class="admin-welcome"><div><span class="admin-kicker">لوحة التحكم</span><h1>إدارة المحتوى الصحي</h1><p id="userInfo"></p></div><button id="logoutBtn" class="admin-outline">تسجيل الخروج</button></div>
-<div class="admin-stats" id="stats"></div><div class="admin-tabs"><button class="active" data-tab="articles">المواد التوعوية</button><button data-tab="editor" id="editorTab">إضافة مادة</button></div>
-<section id="articlesTab" class="admin-panel"><div class="admin-section-head"><h2>المواد المسجلة</h2><select id="statusFilter"><option value="">كل الحالات</option><option value="draft">مسودة</option><option value="review">بانتظار المراجعة</option><option value="approved">معتمدة</option><option value="published">منشورة</option><option value="archived">مؤرشفة</option></select></div><div id="articleList" class="admin-list"></div></section>
-<section id="editorPane" class="admin-panel" hidden><div class="admin-section-head"><h2 id="formTitle">إضافة مادة توعوية</h2><button id="cancelEdit" class="admin-outline">إلغاء</button></div><form id="articleForm"><input id="articleId" type="hidden"><label>عنوان المادة<input id="articleTitle" maxlength="180" required></label><label>الرابط المختصر (بالإنجليزية)<input id="articleSlug" maxlength="180" required pattern="[a-z0-9-]+"></label><label>القسم<select id="articleCategory" required></select></label><label>صورة الغلاف (اختياري)<input id="articleCover" type="file" accept="image/jpeg,image/png,image/webp"><small class="admin-note">يفضّل صورة أفقية واضحة، وسيتم عرضها بقياس موحّد على الهاتف.</small></label><label>ملخص المادة<textarea id="articleSummary" rows="3" maxlength="500"></textarea></label><label>المحتوى الكامل<textarea id="articleBody" rows="10" required></textarea></label><div class="admin-form-actions"><button class="admin-primary" type="submit">حفظ المادة</button><p id="formMessage" class="admin-message" role="status"></p></div></form><p class="admin-note">المواد الجديدة تُحفظ كمسودة. المحرر يرسلها للمراجعة، والمراجع الطبي يعتمدها، ثم ينشرها المدير أو المحرر المخوّل.</p></section></section></main>
-<script src="admin.js"></script></body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f45"><title>إدارة منصة الوعي الصحي | دائرة صحة النجف</title>
+<link rel="icon" href="assets/logo.jpg?v=3"><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+</head>
+<body class="admin-body">
+<header class="admin-header">
+ <a class="brand" href="index.html"><img src="assets/logo.jpg?v=3" alt="شعار دائرة صحة النجف"><b>إدارة المنصة<small>منصة الوعي الصحي</small></b></a>
+ <a class="header-link" href="index.html">عرض الموقع ↗</a>
+</header>
+<main class="admin-wrap">
+<section id="loginPanel" class="admin-panel login-panel">
+ <div class="admin-login-mark">✦</div><span class="admin-kicker">دائرة صحة النجف الأشرف</span>
+ <h1>مرحباً بك في لوحة الإدارة</h1><p>سجّل الدخول بحسابك المخوّل لإدارة المحتوى الصحي.</p>
+ <form id="loginForm">
+  <label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" placeholder="name@example.com" required></label>
+  <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" required></label>
+  <button class="admin-primary" type="submit">تسجيل الدخول</button><p id="loginMessage" class="admin-message" role="status"></p>
+ </form>
+ <small class="admin-login-foot">الدخول مخصص للمدير والمحررين والمراجعين الطبيين المعتمدين.</small>
+</section>
+<section id="dashboard" hidden>
+ <div class="admin-welcome">
+  <div><span class="admin-kicker">مساحة العمل</span><h1>إدارة المحتوى الصحي</h1><p id="userInfo"></p></div>
+  <div class="admin-welcome-actions"><a class="admin-outline" href="index.html#latest">معاينة المنشورات</a><button id="logoutBtn" class="admin-logout">تسجيل الخروج</button></div>
+ </div>
+ <div class="admin-stats" id="stats" aria-live="polite"></div>
+ <section class="admin-workspace">
+  <div class="admin-workspace-head"><div><span class="admin-kicker">سير العمل</span><h2>المواد التوعوية</h2><p>تابع حالة المواد واتخذ الإجراء المناسب حسب صلاحيتك.</p></div><button id="newArticleBtn" class="admin-primary">＋ إضافة مادة جديدة</button></div>
+  <div class="admin-toolbar"><div class="admin-tabs"><button class="active" data-tab="articles">قائمة المواد</button><button data-tab="editor" id="editorTab">إضافة مادة</button></div>
+   <div class="admin-filters"><input id="articleSearch" type="search" placeholder="ابحث بعنوان المادة أو رابطها…"><select id="statusFilter" aria-label="تصفية حسب الحالة"><option value="">كل الحالات</option><option value="draft">مسودة</option><option value="review">بانتظار المراجعة</option><option value="approved">معتمدة</option><option value="published">منشورة</option><option value="archived">مؤرشفة</option></select></div>
+  </div>
+  <section id="articlesTab" class="admin-panel admin-inner-panel"><div class="admin-list-head"><h3>قائمة المواد</h3><span id="listCount">0 مادة</span></div><div id="articleList" class="admin-list" aria-live="polite"><p class="admin-empty">جارٍ تحميل المواد…</p></div></section>
+  <section id="editorPane" class="admin-panel admin-inner-panel" hidden>
+   <div class="admin-section-head"><div><span class="admin-kicker">محرر المحتوى</span><h3 id="formTitle">إضافة مادة توعوية جديدة</h3><p>أدخل المعلومات الأساسية، ثم احفظ المادة كمسودة.</p></div><button id="cancelEdit" class="admin-outline">إلغاء والعودة</button></div>
+   <form id="articleForm" class="admin-editor-form">
+    <input id="articleId" type="hidden">
+    <label class="field-wide">عنوان المادة<input id="articleTitle" maxlength="180" placeholder="مثال: طرق الوقاية من الإنفلونزا" required></label>
+    <label>الرابط المختصر<input id="articleSlug" maxlength="180" placeholder="influenza-prevention" required pattern="[a-z0-9-]+"><small>أحرف إنجليزية صغيرة وأرقام وشرطة فقط.</small></label>
+    <label>القسم الصحي<select id="articleCategory" required></select></label>
+    <label class="field-wide">صورة الغلاف (اختياري)<input id="articleCover" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG أو PNG أو WEBP، وبحجم لا يتجاوز 5 ميغابايت.</small><span id="existingCoverNote" class="admin-file-note"></span></label>
+    <label class="field-wide">ملخص المادة<textarea id="articleSummary" rows="3" maxlength="500" placeholder="اكتب ملخصاً واضحاً يظهر في بطاقة المادة…"></textarea></label>
+    <label class="field-wide">المحتوى الكامل<textarea id="articleBody" rows="12" placeholder="اكتب المحتوى التوعوي بفقرات واضحة…" required></textarea></label>
+    <div class="admin-form-actions field-wide"><button class="admin-primary" type="submit">حفظ كمسودة</button><p id="formMessage" class="admin-message" role="status"></p></div>
+   </form>
+   <p class="admin-note">مسار الاعتماد: المحرر يجهّز المادة ويرسلها للمراجعة، المراجع الطبي يعتمدها، ثم ينشرها المدير.</p>
+  </section>
+ </section>
+ <div class="admin-help"><b>تذكير بسير العمل</b><span>مسودة ← مراجعة طبية ← اعتماد ← نشر</span></div>
+</section>
+</main>
+<script src="admin.js"></script>
+</body></html>
