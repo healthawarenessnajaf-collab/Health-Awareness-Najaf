@@ -16,7 +16,7 @@ async function enter(user){
  $('#welcomeTitle').textContent=currentRole==='medical_reviewer'?'مساحة المراجع الطبي':'إدارة المحتوى الصحي';
  $('#stats').hidden=currentRole==='medical_reviewer';
  $('#editorTab').hidden=currentRole==='medical_reviewer';$('#newArticleBtn').hidden=currentRole==='medical_reviewer';
- $('#editorPane').hidden=true;$('#reviewerWorkspace').hidden=currentRole!=='medical_reviewer';document.querySelector('.admin-workspace').hidden=currentRole==='medical_reviewer';$('.admin-help').hidden=currentRole==='medical_reviewer';await loadCategories();await loadArticles();
+ $('#editorPane').hidden=true;$('#reviewerWorkspace').hidden=currentRole!=='medical_reviewer';document.querySelector('.admin-workspace').hidden=currentRole==='medical_reviewer';$('.admin-help').hidden=currentRole==='medical_reviewer';if(currentRole!=='medical_reviewer')await loadCategories();await loadArticles();
 }
 $('#loginForm').onsubmit=async e=>{e.preventDefault();msg($('#loginMessage'),'جارٍ التحقق من الحساب…');const {data,error}=await db.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#password').value});if(error){msg($('#loginMessage'),'تعذر تسجيل الدخول. تحقق من البيانات أو صلاحية الحساب.',true);return}await enter(data.user)};
 $('#logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
@@ -28,17 +28,20 @@ async function loadCategories(){
 async function loadArticles(){
  if(currentRole==='medical_reviewer')$('#reviewerQueue').innerHTML='<p class="admin-empty">جارٍ تحديث قائمة المراجعة…</p>';else $('#articleList').innerHTML='<p class="admin-empty">جارٍ تحديث القائمة…</p>';
  const {data,error}=await db.from('articles').select('id,title,slug,status,created_at,category_id,author_id').order('created_at',{ascending:false}).limit(200);
- if(error){$('#articleList').textContent='تعذر تحميل المواد. تحقق من صلاحيات الحساب.';return}
+ if(error){const target=currentRole==='medical_reviewer'?$('#reviewerQueue'):$('#articleList');target.innerHTML='<div class="reviewer-empty"><b>تعذر تحميل المواد</b><p>تحقق من اتصال قاعدة البيانات وصلاحيات الحساب، ثم حاول التحديث.</p></div>';if(currentRole==='medical_reviewer')$('#reviewerCount').textContent='—';return}
  allRows=data||[];
  $('#stats').innerHTML=[['كل المواد',allRows.length,'all'],['مسودات',allRows.filter(x=>x.status==='draft').length,'draft'],['بانتظار المراجعة',allRows.filter(x=>x.status==='review').length,'review'],['منشورة',allRows.filter(x=>x.status==='published').length,'published']].map(x=>'<div class="admin-stat-card"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+({all:'ضمن لوحة الإدارة',draft:'تحتاج إلى استكمال',review:'بانتظار المراجع الطبي',published:'متاحة للجمهور'}[x[2]])+'</small></div>').join('');
  if(currentRole==='medical_reviewer')renderReviewerQueue();else renderRows();
 }
 
 function renderReviewerQueue(){
- const rows=allRows.filter(a=>a.status==='review');
+ const term=($('#reviewerSearch')?.value||'').trim().toLocaleLowerCase('ar');
+ const direction=$('#reviewerSort')?.value||'oldest';
+ let rows=allRows.filter(a=>a.status==='review'&&(!term||(a.title||'').toLocaleLowerCase('ar').includes(term)));
+ rows.sort((a,b)=>{const delta=new Date(a.created_at||0)-new Date(b.created_at||0);return direction==='newest'?-delta:delta});
  $('#reviewerCount').textContent=rows.length;
  $('#reviewerQueue').innerHTML=rows.length?rows.map(a=>'<article class="reviewer-card"><div class="reviewer-card-copy"><span class="admin-status review">بانتظار المراجعة الطبية</span><h3>'+esc(a.title)+'</h3><small>تاريخ الإرسال: '+(a.created_at?new Date(a.created_at).toLocaleDateString('ar-IQ'):'غير محدد')+'</small></div><button class="admin-primary" type="button" data-review-open="'+a.id+'">فتح المادة ومراجعتها</button></article>').join(''):'<div class="reviewer-empty"><b>لا توجد مواد بانتظار المراجعة</b><p>ستظهر هنا المواد التي يرسلها فريق التحرير.</p></div>';
- $('#reviewerPreview').hidden=true;activeReviewArticle=null;
+ if(activeReviewArticle&&!rows.some(a=>String(a.id)===String(activeReviewArticle.id))){$('#reviewerPreview').hidden=true;activeReviewArticle=null;}
 }
 async function openReviewerArticle(id){
  const a=allRows.find(x=>String(x.id)===String(id));if(!a||a.status!=='review')return;
@@ -46,6 +49,8 @@ async function openReviewerArticle(id){
  if(error){alert('تعذر فتح المادة. تحقق من صلاحيات الحساب.');return}
  activeReviewArticle=data;
  $('#reviewerArticleTitle').textContent=data.title||'';
+ const listRow=allRows.find(x=>String(x.id)===String(id));$('#reviewerArticleMeta').textContent='تاريخ الإرسال: '+(listRow?.created_at?new Date(listRow.created_at).toLocaleString('ar-IQ'):'غير محدد')+' · الحالة: بانتظار المراجعة الطبية';
+ document.querySelectorAll('.review-check').forEach(x=>x.checked=false);$('#reviewerApprove').disabled=true;
  $('#reviewerArticleSummary').textContent=data.summary||'لا يوجد ملخص مرفق.';
  $('#reviewerArticleBody').textContent=data.body||'لا يوجد محتوى.';
  const cover=$('#reviewerCover');
@@ -55,14 +60,16 @@ async function openReviewerArticle(id){
 $('#reviewerQueue').onclick=e=>{const b=e.target.closest('[data-review-open]');if(b)openReviewerArticle(b.dataset.reviewOpen)};
 $('#closeReviewerPreview').onclick=()=>{$('#reviewerPreview').hidden=true;activeReviewArticle=null};
 $('#reviewerRefresh').onclick=()=>loadArticles();
+$('#reviewerSearch').oninput=renderReviewerQueue;$('#reviewerSort').onchange=renderReviewerQueue;
+document.querySelectorAll('.review-check').forEach(x=>x.addEventListener('change',()=>{$('#reviewerApprove').disabled=!Array.from(document.querySelectorAll('.review-check')).every(c=>c.checked)}));
 $('#reviewerApprove').onclick=async()=>{
- if(!activeReviewArticle||activeReviewArticle.status!=='review')return;
+ if(!activeReviewArticle||activeReviewArticle.status!=='review'||!Array.from(document.querySelectorAll('.review-check')).every(c=>c.checked))return;
  if(!confirm('تأكيد اعتماد هذه المادة طبياً؟ بعد الاعتماد تنتقل إلى المدير للنشر النهائي.'))return;
  $('#reviewerApprove').disabled=true;$('#reviewerMessage').textContent='جارٍ اعتماد المادة…';
  const {error}=await db.from('articles').update({status:'approved',reviewer_id:currentUser.id,reviewed_at:new Date().toISOString()}).eq('id',activeReviewArticle.id).eq('status','review');
  $('#reviewerApprove').disabled=false;
  if(error){$('#reviewerMessage').textContent='تعذر الاعتماد. تحقق من صلاحيات الحساب.';return}
- await loadArticles();$('#reviewerNotice').textContent='تم اعتماد المادة طبياً وتحويلها إلى المدير للنشر النهائي.';$('#reviewerNotice').hidden=false;
+ $('#reviewerPreview').hidden=true;activeReviewArticle=null;await loadArticles();$('#reviewerNotice').textContent='تم اعتماد المادة طبياً وتحويلها إلى المدير للنشر النهائي.';$('#reviewerNotice').hidden=false;
 };
 
 function renderRows(){
