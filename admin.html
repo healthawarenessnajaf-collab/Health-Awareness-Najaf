@@ -28,6 +28,16 @@
   <div class="admin-welcome-actions"><a class="admin-outline" href="index.html#latest">معاينة المنشورات</a><button id="logoutBtn" class="admin-logout">تسجيل الخروج</button></div>
  </div>
  <div class="admin-stats" id="stats" aria-live="polite"></div>
+ <section id="reviewerWorkspace" class="reviewer-workspace" hidden>
+  <div class="reviewer-heading"><div><span class="admin-kicker">المراجعة الطبية</span><h2>المواد بانتظار تدقيقك</h2><p>راجع المحتوى الصحي قبل اعتماده. النشر النهائي من صلاحية مدير المنصة.</p></div><div class="reviewer-count"><b id="reviewerCount">0</b><span>مادة تنتظر المراجعة</span></div></div>
+  <div id="reviewerQueue" class="reviewer-queue" aria-live="polite"><p class="admin-empty">جارٍ تحميل المواد…</p></div>
+  <section id="reviewerPreview" class="reviewer-preview admin-panel" hidden>
+   <div class="reviewer-preview-head"><div><span class="admin-kicker">معاينة المادة</span><h3 id="reviewerArticleTitle"></h3></div><button id="closeReviewerPreview" class="admin-outline" type="button">إغلاق المعاينة</button></div>
+   <p id="reviewerArticleSummary" class="reviewer-summary"></p><img id="reviewerCover" class="reviewer-cover" alt="صورة غلاف المادة" hidden>
+   <div id="reviewerArticleBody" class="reviewer-article-body"></div>
+   <div class="reviewer-decision"><p>هل راجعت المعلومات الطبية الواردة في هذه المادة؟</p><button id="reviewerApprove" class="admin-primary" type="button">اعتماد المادة طبياً</button><span id="reviewerMessage" role="status"></span></div>
+  </section>
+ </section>
  <section class="admin-workspace">
   <div class="admin-workspace-head"><div><span class="admin-kicker">سير العمل</span><h2>المواد التوعوية</h2><p>تابع حالة المواد واتخذ الإجراء المناسب حسب صلاحيتك.</p></div><button id="newArticleBtn" class="admin-primary">＋ إضافة مادة جديدة</button></div>
   <div class="admin-toolbar"><div class="admin-tabs"><button class="active" data-tab="articles">قائمة المواد</button><button data-tab="editor" id="editorTab">إضافة مادة</button></div>
