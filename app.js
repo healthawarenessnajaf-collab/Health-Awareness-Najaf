@@ -18,5 +18,7 @@ function render(articles){
  $('#emptyNote').hidden=arr.length>0;
 }
 $('#searchInput').oninput=()=>render(window.__healthArticles||[]);
+const globalForm=$('#globalSearchForm');
+if(globalForm){globalForm.addEventListener('submit',event=>{event.preventDefault();const field=$('#globalSearch');const q=(field.value||'').trim();if(!q){field.focus();return}const diseaseRoutes=[['الانفلونزا','flu'],['الإنفلونزا','flu'],['كوفيد','covid'],['كورونا','covid'],['rsv','rsv'],['المخلوي','rsv'],['السحايا','meningitis'],['التهاب السحايا','meningitis']];const match=diseaseRoutes.find(([name])=>q.toLocaleLowerCase('ar').includes(name.toLocaleLowerCase('ar')));if(match){location.href='diseases.html#'+match[1];return}$('#searchInput').value=q;render(window.__healthArticles||[]);$('#latest').scrollIntoView({behavior:'smooth',block:'start'});$('#globalSearchStatus').textContent='نتائج البحث عن: '+q;});}
 $('#year').textContent=new Date().getFullYear();
 init().then(()=>{});
