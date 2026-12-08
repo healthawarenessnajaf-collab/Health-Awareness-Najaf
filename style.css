@@ -100,3 +100,19 @@ button{cursor:pointer;border:1px solid #dbe3e7;background:white;border-radius:9p
 .install-app span{font-size:17px;margin-right:6px}
 .install-app[hidden]{display:none}
 @media(max-width:560px){.install-app{left:12px;bottom:14px;padding:11px 15px;font-size:12px}}
+
+/* Standalone health article pages */
+.article-main{max-width:900px;margin:0 auto;padding:28px 22px 64px;min-height:65vh}
+.article-breadcrumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#87949c;font-size:12px;margin:0 0 22px}
+.article-breadcrumb a{color:#8b7040}.article-detail{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 35px #15384b08}
+.article-heading{padding:34px 42px 25px}.article-category{display:inline-block;color:#96763c;background:#faf5e9;border-radius:30px;padding:6px 12px;font-size:12px;font-weight:700}
+.article-heading h1{font-size:clamp(25px,4vw,38px);line-height:1.55;color:var(--navy2);margin:14px 0 8px}
+.article-summary{font-size:16px;line-height:2;color:#647783;margin:0}
+.article-meta{display:flex;gap:20px;flex-wrap:wrap;color:#89969e;font-size:12px;margin-top:18px}
+.article-hero-image{display:block;width:100%;max-height:460px;aspect-ratio:16/9;object-fit:cover;background:#edf3f2}
+.article-body{padding:30px 42px 38px;font-size:17px;line-height:2.25;color:#314b5a;overflow-wrap:anywhere}
+.article-end{border-top:1px solid var(--line);padding:18px 42px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#8a969d;font-size:12px}
+.article-end button{background:var(--navy);color:white;border:0;padding:10px 16px}
+.article-disclaimer{margin-top:16px;padding:14px 18px;border-right:3px solid var(--gold);background:#fff9ed;color:#715b35;border-radius:10px;font-size:12px;line-height:2}
+.article-state{padding:55px 25px;text-align:center;color:#71818b}
+@media(max-width:600px){.article-main{padding:20px 13px 42px}.article-heading{padding:25px 20px 20px}.article-summary{font-size:14px}.article-meta{gap:8px;flex-direction:column}.article-body{padding:23px 20px 28px;font-size:15px;line-height:2.15}.article-end{padding:15px 20px}.article-hero-image{aspect-ratio:4/3}}
