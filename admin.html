@@ -32,13 +32,13 @@
   <div class="reviewer-heading"><div><span class="admin-kicker">مساحة المراجع الطبي</span><h2>أهلاً بك في المراجعة الطبية</h2><p>راجع المادة بهدوء، وتأكد من دقة المعلومات قبل اعتمادها.</p></div><div class="reviewer-heading-actions"><div class="reviewer-count"><b id="reviewerCount">0</b><span>مادة بانتظار المراجعة</span></div><button id="reviewerRefresh" class="admin-outline" type="button">↻ تحديث القائمة</button></div></div>
   <div class="reviewer-steps"><span class="step-done">استلام المادة</span><i>←</i><span class="step-current">التدقيق الطبي</span><i>←</i><span>اعتمادها للمدير</span></div>
   <p id="reviewerNotice" class="reviewer-notice" role="status" hidden></p>
-  <div id="reviewerQueue" class="reviewer-queue" aria-live="polite"><p class="admin-empty">جارٍ تحميل المواد…</p></div>
+  <div class="reviewer-tools"><label class="reviewer-search-label">بحث في المواد<input id="reviewerSearch" type="search" placeholder="اكتب عنوان المادة للبحث…"></label><label class="reviewer-sort-label">ترتيب القائمة<select id="reviewerSort"><option value="oldest">الأقدم أولاً</option><option value="newest">الأحدث أولاً</option></select></label></div><div id="reviewerQueue" class="reviewer-queue" aria-live="polite"><p class="admin-empty">جارٍ تحميل المواد…</p></div>
   <section id="reviewerPreview" class="reviewer-preview admin-panel" hidden>
-   <div class="reviewer-preview-head"><div><span class="admin-kicker">خطوة 1 · قراءة وتدقيق</span><h3 id="reviewerArticleTitle"></h3><span class="reviewer-review-label">محتوى قيد المراجعة الطبية</span></div><button id="closeReviewerPreview" class="admin-outline" type="button">العودة للقائمة</button></div>
+   <div class="reviewer-preview-head"><div><span class="admin-kicker">خطوة 1 · قراءة وتدقيق</span><h3 id="reviewerArticleTitle"></h3><span class="reviewer-review-label">محتوى قيد المراجعة الطبية</span><div id="reviewerArticleMeta" class="reviewer-article-meta"></div></div><button id="closeReviewerPreview" class="admin-outline" type="button">العودة للقائمة</button></div>
    <p id="reviewerArticleSummary" class="reviewer-summary"></p><img id="reviewerCover" class="reviewer-cover" alt="صورة غلاف المادة" hidden>
    <div id="reviewerArticleBody" class="reviewer-article-body"></div>
-   <div class="reviewer-checklist"><b>قبل الاعتماد، تأكد من:</b><span>✓ صحة المعلومات الطبية</span><span>✓ وضوح النص وخلوّه من الالتباس</span><span>✓ مناسبة النص للتوعية العامة</span></div>
-   <div class="reviewer-decision"><div><b>هل اكتملت المراجعة؟</b><p>سيتم تحويل المادة إلى المدير للنشر النهائي.</p></div><button id="reviewerApprove" class="admin-primary" type="button">✓ اعتماد المادة طبياً</button><span id="reviewerMessage" role="status"></span></div>
+   <fieldset class="reviewer-checklist"><legend>قائمة التدقيق الطبي</legend><label><input type="checkbox" class="review-check"> راجعت دقة المعلومات الطبية</label><label><input type="checkbox" class="review-check"> تحققت من وضوح النص وخلوّه من الالتباس</label><label><input type="checkbox" class="review-check"> تأكدت من مناسبة المحتوى للتوعية العامة</label></fieldset>
+   <div class="reviewer-decision"><div><b>هل اكتملت المراجعة؟</b><p>سيتم تحويل المادة إلى المدير للنشر النهائي.</p></div><button id="reviewerApprove" class="admin-primary" type="button" disabled>✓ اعتماد المادة طبياً</button><span id="reviewerMessage" role="status"></span></div>
   </section>
  </section>
  <section class="admin-workspace">
