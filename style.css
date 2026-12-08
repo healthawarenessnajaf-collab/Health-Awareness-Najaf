@@ -672,3 +672,44 @@ footer small{color:#c1d9d3}
  .article-body{font-size:14px;line-height:2.1}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Icon and illustration layout refinement */
+.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 13px}
+.topic{display:flex;flex-direction:row;align-items:center;gap:12px;min-height:82px;padding:12px 14px;text-align:right}
+.topic-image{width:54px;height:54px;flex:0 0 54px;aspect-ratio:1/1;max-height:none;object-fit:contain;padding:7px;border-radius:13px;background:#edf7f4}
+.topic-content{flex:1;min-width:0}
+.topic:after{margin-right:auto}
+.guide-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.guide-card{align-items:center;text-align:center;padding:20px 17px 18px;min-height:0}
+.guide-image{width:76px;height:76px;flex:0 0 76px;aspect-ratio:1/1;max-height:none;object-fit:contain;padding:9px;border-radius:17px;background:#edf7f4;margin:0 auto 2px}
+.guide-card>span,.guide-card>h3,.guide-card>p{margin-inline:0;width:100%}
+.guide-card>span{margin-top:7px}
+.guide-card>h3{margin-top:5px;margin-bottom:5px}
+.guide-card>p{margin-bottom:0}
+@media(max-width:800px){
+ .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .topic{min-height:76px;padding:10px;gap:9px}
+ .topic-image{width:46px;height:46px;flex-basis:46px;padding:6px}
+ .topic strong{font-size:11px}
+ .topic small{font-size:9px;line-height:1.55}
+ .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .guide-card{padding:16px 12px;min-height:205px}
+ .guide-image{width:66px;height:66px;flex-basis:66px;padding:8px}
+ .guide-card>h3{font-size:13px}
+ .guide-card>p{font-size:10px;line-height:1.8}
+}
+@media(max-width:560px){
+ .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .topic{min-height:82px;padding:9px 8px;gap:7px;border-radius:11px}
+ .topic-image{width:39px;height:39px;flex-basis:39px;padding:5px;border-radius:10px}
+ .topic strong{font-size:10px;line-height:1.5}
+ .topic small{font-size:8px;line-height:1.45}
+ .topic:after{font-size:11px}
+ .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .guide-card{padding:13px 10px;min-height:190px;border-radius:12px}
+ .guide-image{width:58px;height:58px;flex-basis:58px;padding:7px;border-radius:13px}
+ .guide-card>span{font-size:9px;margin-top:5px}
+ .guide-card>h3{font-size:11px;line-height:1.6;margin:4px 0}
+ .guide-card>p{font-size:9px;line-height:1.7}
+}
