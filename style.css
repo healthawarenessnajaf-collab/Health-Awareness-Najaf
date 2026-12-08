@@ -246,3 +246,85 @@ button{cursor:pointer;border:1px solid #dbe3e7;background:white;border-radius:9p
  .reviewer-preview-head .admin-outline{width:100%}
  .reviewer-article-body{font-size:14px;line-height:2.2}
 }
+
+
+/* Homepage visual refresh — December 2026 */
+body{background:#f7f9fa}
+header{height:auto;min-height:82px;padding-top:10px;padding-bottom:10px;gap:22px}
+.brand>img{width:58px;height:58px;flex-basis:58px}
+.brand b{font-size:18px}
+.brand small{font-size:11px}
+nav{gap:clamp(12px,1.8vw,23px);font-size:12px}
+.hero-refresh{max-width:1200px;min-height:520px;padding:76px 0 68px;grid-template-columns:1.04fr .96fr;gap:35px;position:relative}
+.hero-refresh:before{content:"";position:absolute;inset:0 48% 0 -12%;background:radial-gradient(ellipse at center,#eaf2f4 0%,rgba(234,242,244,0) 70%);pointer-events:none}
+.hero-copy{position:relative;z-index:2}
+.hero-refresh .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid #e8dfc9;border-radius:30px;background:#fffaf0;color:#96763c}
+.hero-refresh h1{font-size:clamp(39px,5vw,62px);line-height:1.45;letter-spacing:-1.2px;margin:20px 0 15px}
+.hero-refresh h1 em{color:#b18e4c}
+.hero-refresh p{max-width:560px;font-size:16px;line-height:2.15;color:#6d7f89;margin-bottom:27px}
+.hero-actions{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
+.hero-refresh .cta{min-height:52px;padding:0 23px;border-radius:13px;font-size:14px;gap:13px;box-shadow:0 10px 24px #10364d20}
+.hero-secondary{font-size:13px;font-weight:700;color:#315366;padding:12px 0;border-bottom:1px solid #c9b17a}
+.hero-proof{display:flex;gap:22px;flex-wrap:wrap;margin-top:27px;color:#71838d;font-size:11px}
+.hero-proof span{display:flex;align-items:center;gap:7px}
+.hero-proof i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#e8f2ed;color:#347354;font-size:11px;font-weight:700}
+.visual-refresh{height:390px;isolation:isolate}
+.visual-ring{position:absolute;border:1px solid #d5e0e3;border-radius:50%;z-index:-1}
+.ring-one{width:370px;height:370px;transform:rotate(-18deg)}
+.ring-two{width:440px;height:300px;transform:rotate(24deg);border-color:#e4e9e9}
+.visual-glow{position:absolute;width:270px;height:270px;border-radius:50%;background:#e8f0f1;filter:blur(2px);z-index:-1}
+.med-refresh{width:250px;height:250px;border-radius:42px;background:linear-gradient(145deg,#17465d,#0b293d);box-shadow:0 30px 65px #10364d30;gap:0}
+.med-refresh .med-icon{width:104px;height:104px;border:1px solid #c6a45d;border-radius:30px;color:#d6b66c;display:grid;place-items:center;margin-bottom:18px}
+.med-refresh .medical-mark{width:76px;height:76px}
+.med-refresh b{font-size:22px;margin:0 0 4px}
+.med-refresh small{font-size:13px}
+.visual-tag{position:absolute;z-index:3;background:#fff;border:1px solid #e5ebee;box-shadow:0 12px 30px #102f4512;border-radius:14px;padding:12px 17px;color:#345363;font-size:13px;font-weight:600}
+.tag-top{top:48px;right:2%}.tag-top span{color:#b18e4c;margin-left:5px}
+.tag-bottom{bottom:42px;left:1%;background:#fffaf0;border-color:#eee1c4;color:#876b34}
+.visual-dot{position:absolute;width:13px;height:13px;border-radius:50%;background:#c6a45d;box-shadow:0 0 0 7px #c6a45d20}
+.dot-one{top:80px;left:15%}.dot-two{bottom:82px;right:10%;width:8px;height:8px}
+.infectious-feature{margin-top:8px}
+@media(max-width:1180px){.hero-refresh{margin-inline:5%;padding-block:65px}}
+@media(max-width:800px){
+ header{min-height:0;display:flex;flex-wrap:wrap;padding:9px 4%;gap:7px 12px}
+ .brand>img{width:47px;height:47px;flex-basis:47px}
+ .brand b{font-size:15px}
+ nav{order:3;display:flex;width:100%;overflow-x:auto;gap:19px;padding:7px 1px 3px;white-space:nowrap;scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ nav a{flex:0 0 auto}
+ .header-link{margin-right:auto}
+ .hero-refresh{grid-template-columns:1fr;gap:5px;padding:42px 0 40px;min-height:unset}
+ .hero-refresh:before{inset:20% -10% 0 15%}
+ .hero-copy{text-align:right}
+ .hero-refresh h1{font-size:clamp(35px,8vw,48px);margin:15px 0 10px}
+ .hero-refresh p{font-size:14px;max-width:650px}
+ .visual-refresh{height:320px;margin-top:5px}
+ .ring-one{width:300px;height:300px}.ring-two{width:350px;height:245px}
+ .med-refresh{width:205px;height:205px;border-radius:34px}
+ .med-refresh .med-icon{width:83px;height:83px;border-radius:24px;margin-bottom:13px}
+ .med-refresh .medical-mark{width:62px;height:62px}
+ .med-refresh b{font-size:19px}
+ .tag-top{top:28px;right:5%}.tag-bottom{bottom:22px;left:4%}
+}
+@media(max-width:560px){
+ header{padding-inline:4%}
+ .brand small{font-size:9px}
+ .header-link{font-size:10px;padding:8px 10px}
+ .hero-refresh{padding-top:32px;padding-bottom:28px}
+ .hero-refresh .eyebrow{font-size:9px;padding:7px 10px}
+ .hero-refresh h1{font-size:36px;line-height:1.48}
+ .hero-refresh p{font-size:12px;line-height:2.1;margin-bottom:19px}
+ .hero-actions{gap:10px}
+ .hero-refresh .cta{min-height:47px;padding:0 15px;font-size:12px}
+ .hero-secondary{font-size:11px}
+ .hero-proof{gap:12px;margin-top:18px;font-size:9px}
+ .visual-refresh{height:275px}
+ .ring-one{width:260px;height:260px}.ring-two{width:300px;height:210px}
+ .med-refresh{width:180px;height:180px;border-radius:30px}
+ .med-refresh .med-icon{width:72px;height:72px;border-radius:21px;margin-bottom:10px}
+ .med-refresh .medical-mark{width:54px;height:54px}
+ .med-refresh b{font-size:17px}.med-refresh small{font-size:11px}
+ .visual-tag{font-size:10px;padding:9px 12px;border-radius:11px}
+ .tag-top{top:18px;right:0}.tag-bottom{bottom:13px;left:0}
+ .infectious-feature{margin-top:0}
+}
