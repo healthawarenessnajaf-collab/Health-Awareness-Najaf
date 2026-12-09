@@ -1,15 +1,20 @@
-const C=window.supabase.createClient(APP_CONFIG.SUPABASE_URL,APP_CONFIG.SUPABASE_PUBLISHABLE_KEY);
 const $=s=>document.querySelector(s);
+let C=null;
+try{if(!window.supabase?.createClient||!window.APP_CONFIG?.SUPABASE_URL||!window.APP_CONFIG?.SUPABASE_PUBLISHABLE_KEY)throw new Error('إعدادات خدمة المحتوى غير متاحة');C=window.supabase.createClient(APP_CONFIG.SUPABASE_URL,APP_CONFIG.SUPABASE_PUBLISHABLE_KEY);}catch(error){console.error('Supabase initialization:',error);const grid=$('#articleGrid');if(grid)grid.textContent='خدمة المحتوى غير متاحة حالياً. يرجى المحاولة لاحقاً.';}
+const norm=s=>String(s||'').normalize('NFKC').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').toLowerCase();
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>d?new Date(d).toLocaleDateString('ar-IQ',{year:'numeric',month:'long',day:'numeric'}):'';
 async function init(){
- const {data,error}=await C.from('articles').select('id,title,slug,summary,body,cover_image_path,published_at,categories(name)').eq('status','published').order('published_at',{ascending:false}).limit(30);
- if(error){$('#articleGrid').textContent='تعذر تحميل المواد المنشورة حالياً.';return;}
+ if(!C)return;
+ let data,error;
+ try{({data,error}=await C.from('articles').select('id,title,slug,summary,body,cover_image_path,published_at,categories(name)').eq('status','published').order('published_at',{ascending:false}).limit(30));}
+ catch(err){console.error('Articles request failed:',err);$('#articleGrid').textContent='تعذر الاتصال بخدمة المحتوى. تحقق من اتصال الإنترنت وحاول لاحقاً.';return;}
+ if(error){console.error('Articles query:',error);$('#articleGrid').textContent='تعذر تحميل المواد المنشورة حالياً.';return;}
  const articles=data||[];window.__healthArticles=articles;render(articles);
 }
 function render(articles){
- const input=$('#searchInput'),q=(input.value||'').trim().toLowerCase();
- const arr=articles.filter(a=>!q||(a.title+' '+(a.summary||'')+' '+(a.body||'')+' '+(a.categories?.name||'')).toLowerCase().includes(q));
+ const input=$('#searchInput'),q=norm(input?.value||'');
+ const arr=articles.filter(a=>!q||norm(a.title+' '+(a.summary||'')+' '+(a.body||'')+' '+(a.categories?.name||'')).includes(q));
  $('#articleGrid').innerHTML=arr.map(a=>{
   const cover=a.cover_image_path?C.storage.from('health-media').getPublicUrl(a.cover_image_path).data.publicUrl:'';
   const href='article.html?slug='+encodeURIComponent(a.slug);
