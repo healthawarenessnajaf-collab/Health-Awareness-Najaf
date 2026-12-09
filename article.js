@@ -1,13 +1,16 @@
-const C=window.supabase.createClient(APP_CONFIG.SUPABASE_URL,APP_CONFIG.SUPABASE_PUBLISHABLE_KEY);
 const $=s=>document.querySelector(s);
+let C=null;
+try{if(!window.supabase?.createClient||!window.APP_CONFIG?.SUPABASE_URL||!window.APP_CONFIG?.SUPABASE_PUBLISHABLE_KEY)throw new Error('إعدادات خدمة المحتوى غير متاحة');C=window.supabase.createClient(APP_CONFIG.SUPABASE_URL,APP_CONFIG.SUPABASE_PUBLISHABLE_KEY);}catch(error){console.error('Supabase initialization:',error);}
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>d?new Date(d).toLocaleDateString('ar-IQ',{year:'numeric',month:'long',day:'numeric'}):'';
 function plainText(value){return esc(value).replace(/\r?\n/g,'<br>')}
 async function load(){
  $('#year').textContent=new Date().getFullYear();
+ if(!C){showError('خدمة المحتوى غير متاحة حالياً. يرجى المحاولة لاحقاً.');return;}
  const slug=new URLSearchParams(location.search).get('slug');
  if(!slug){showError('رابط المادة غير مكتمل.');return}
- const {data,error}=await C.from('articles').select('id,title,slug,summary,body,cover_image_path,published_at,categories(name)').eq('slug',slug).eq('status','published').maybeSingle();
+ let data,error;
+ try{({data,error}=await C.from('articles').select('id,title,slug,summary,body,cover_image_path,published_at,categories(name)').eq('slug',slug).eq('status','published').maybeSingle());}catch(err){console.error('Article request failed:',err);showError('تعذر الاتصال بخدمة المحتوى. تحقق من اتصال الإنترنت وحاول لاحقاً.');return;}
  if(error||!data){showError('لم نعثر على مادة منشورة بهذا الرابط.');return}
  document.title=data.title+' | منصة الوعي الصحي';
  $('#crumbTitle').textContent=data.title;
