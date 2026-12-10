@@ -713,3 +713,21 @@ footer small{color:#c1d9d3}
  .guide-card>h3{font-size:11px;line-height:1.6;margin:4px 0}
  .guide-card>p{font-size:9px;line-height:1.7}
 }
+
+
+/* Health awareness infographic gallery */
+.infographic-section{padding-top:42px}
+.infographic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.infographic-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);overflow:hidden;background:#fff;border:1px solid #e0ebe6;border-radius:17px;box-shadow:0 10px 26px #164c4408;min-width:0}
+.infographic-art{min-height:245px;padding:15px 16px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:linear-gradient(145deg,#eff8f5,#f9fbfa);text-align:center}
+.infographic-art svg{width:100%;max-width:275px;height:auto;max-height:165px}
+.infographic-tag{align-self:flex-start;background:#fff;color:#167f78;border:1px solid #dcece6;border-radius:99px;padding:6px 10px;font-size:9px;font-weight:700}
+.infographic-art strong{font-size:14px;line-height:1.7;color:#1e4a48;margin-top:5px}
+.infographic-copy{padding:24px 20px;display:flex;flex-direction:column;justify-content:center}
+.infographic-copy h3{font-size:16px;color:#1e4a48;margin:0 0 12px}
+.infographic-copy ul{margin:0;padding-right:18px;color:#536c68;font-size:12px;line-height:2.1}
+.infographic-copy li{padding-right:2px;margin:3px 0}
+.infographic-copy small{font-size:10px;line-height:1.8;color:#167f78;margin-top:12px;padding-top:10px;border-top:1px solid #e8efec}
+.infographic-disclaimer{margin:15px 0 0;padding:12px 15px;background:#eef7f4;border-right:3px solid #167f78;border-radius:9px;color:#607873;font-size:10px;line-height:1.9}
+@media(max-width:800px){.infographic-grid{grid-template-columns:1fr}.infographic-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.infographic-section{padding-top:30px}.infographic-grid{gap:11px}.infographic-card{grid-template-columns:1fr;border-radius:13px}.infographic-art{min-height:195px;padding:12px}.infographic-art svg{max-height:135px;max-width:235px}.infographic-art strong{font-size:12px}.infographic-copy{padding:15px 16px}.infographic-copy h3{font-size:13px;margin-bottom:7px}.infographic-copy ul{font-size:10px;line-height:1.9}.infographic-copy small{font-size:9px;margin-top:8px;padding-top:7px}.infographic-tag{font-size:8px}}
