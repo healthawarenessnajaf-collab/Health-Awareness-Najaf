@@ -52,7 +52,7 @@ async function openReviewerArticle(id){
  const listRow=allRows.find(x=>String(x.id)===String(id));$('#reviewerArticleMeta').textContent='تاريخ الإرسال: '+(listRow?.created_at?new Date(listRow.created_at).toLocaleString('ar-IQ'):'غير محدد')+' · الحالة: بانتظار المراجعة الطبية';
  document.querySelectorAll('.review-check').forEach(x=>x.checked=false);$('#reviewerApprove').disabled=true;
  $('#reviewerArticleSummary').textContent=data.summary||'لا يوجد ملخص مرفق.';
- $('#reviewerArticleBody').textContent=data.body||'لا يوجد محتوى.';
+ $('#reviewerArticleBody').innerHTML=esc(data.body||'لا يوجد محتوى.').replace(/(https:\/\/www\.who\.int\/[A-Za-z0-9_./?=&%-]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer" style="color:#167f78;text-decoration:underline;overflow-wrap:anywhere">$1</a>');
  const cover=$('#reviewerCover');
  if(data.cover_image_path){const {data:img}=db.storage.from('health-media').getPublicUrl(data.cover_image_path);cover.src=img.publicUrl;cover.hidden=false}else{cover.removeAttribute('src');cover.hidden=true}
  $('#reviewerMessage').textContent='';$('#reviewerNotice').hidden=true;$('#reviewerPreview').hidden=false;$('#reviewerPreview').scrollIntoView({behavior:'smooth',block:'start'});
