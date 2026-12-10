@@ -731,3 +731,7 @@ footer small{color:#c1d9d3}
 .infographic-disclaimer{margin:15px 0 0;padding:12px 15px;background:#eef7f4;border-right:3px solid #167f78;border-radius:9px;color:#607873;font-size:10px;line-height:1.9}
 @media(max-width:800px){.infographic-grid{grid-template-columns:1fr}.infographic-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:560px){.infographic-section{padding-top:30px}.infographic-grid{gap:11px}.infographic-card{grid-template-columns:1fr;border-radius:13px}.infographic-art{min-height:195px;padding:12px}.infographic-art svg{max-height:135px;max-width:235px}.infographic-art strong{font-size:12px}.infographic-copy{padding:15px 16px}.infographic-copy h3{font-size:13px;margin-bottom:7px}.infographic-copy ul{font-size:10px;line-height:1.9}.infographic-copy small{font-size:9px;margin-top:8px;padding-top:7px}.infographic-tag{font-size:8px}}
+
+/* Real photographic images in health infographic cards */
+.infographic-art .infographic-photo{display:block;width:100%;max-width:100%;height:190px;max-height:none;object-fit:cover;object-position:center;border-radius:12px;margin:10px 0 4px;box-shadow:0 8px 20px #173f3714}
+@media(max-width:560px){.infographic-art .infographic-photo{height:210px;border-radius:10px;margin:9px 0 4px}}
