@@ -735,3 +735,26 @@ footer small{color:#c1d9d3}
 /* Real photographic images in health infographic cards */
 .infographic-art .infographic-photo{display:block;width:100%;max-width:100%;height:190px;max-height:none;object-fit:cover;object-position:center;border-radius:12px;margin:10px 0 4px;box-shadow:0 8px 20px #173f3714}
 @media(max-width:560px){.infographic-art .infographic-photo{height:210px;border-radius:10px;margin:9px 0 4px}}
+
+/* Consistent crop and bounded size for photographic awareness cards */
+.infographic-card .infographic-art{min-width:0;overflow:hidden}
+.infographic-card .infographic-art img.infographic-photo{
+ display:block!important;
+ width:100%!important;
+ max-width:100%!important;
+ height:clamp(170px, 24vw, 230px)!important;
+ min-height:170px!important;
+ max-height:230px!important;
+ aspect-ratio:16 / 10!important;
+ object-fit:cover!important;
+ object-position:center 45%!important;
+ flex:0 0 auto!important;
+ border-radius:12px!important;
+ margin:10px 0 6px!important;
+}
+@media(max-width:560px){
+ .infographic-card .infographic-art img.infographic-photo{
+  width:100%!important;height:210px!important;min-height:210px!important;max-height:210px!important;
+  aspect-ratio:16 / 10!important;object-fit:cover!important;object-position:center 45%!important;
+ }
+}
