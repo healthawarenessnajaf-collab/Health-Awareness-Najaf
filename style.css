@@ -788,3 +788,23 @@ footer small{color:#c1d9d3}
  .service-icon{width:43px;height:43px}
  .infectious-symbol{width:66px;height:66px;flex-basis:66px}
 }
+
+/* Emergency layout containment: prevent hero/service photos from escaping their cards */
+.hero-premium-art,.art-panel,.service-shortcut,.service-icon,.infectious-feature,.infectious-symbol{
+ position:relative;isolation:isolate;overflow:hidden;
+}
+.art-panel{display:flex;align-items:center;justify-content:center}
+.art-panel .hero-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center 30%!important;z-index:0!important;opacity:.36!important}
+.art-panel .hero-photo-overlay{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important;pointer-events:none}
+.art-panel .art-cross,.art-panel .art-line,.art-panel strong,.art-panel small{position:relative;z-index:2}
+.service-shortcut{display:flex!important;align-items:center!important;min-width:0!important}
+.service-icon{position:relative!important;display:block!important;width:43px!important;height:43px!important;min-width:43px!important;max-width:43px!important;flex:0 0 43px!important;border-radius:12px!important}
+.service-icon img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border-radius:inherit!important}
+.infectious-symbol{position:relative!important;width:125px!important;height:125px!important;min-width:125px!important;max-width:125px!important;flex:0 0 125px!important}
+.infectious-symbol .infectious-photo{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border-radius:inherit!important}
+.infectious-symbol:after{position:absolute!important;inset:0!important;pointer-events:none}
+.infectious-symbol small{position:absolute!important;z-index:2!important;bottom:8px!important;left:8px!important;right:8px!important;text-align:center!important}
+@media(max-width:560px){
+ .infectious-symbol{width:66px!important;height:66px!important;min-width:66px!important;max-width:66px!important;flex-basis:66px!important}
+ .service-icon{width:39px!important;height:39px!important;min-width:39px!important;max-width:39px!important;flex-basis:39px!important}
+}
