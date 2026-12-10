@@ -758,3 +758,14 @@ footer small{color:#c1d9d3}
   aspect-ratio:16 / 10!important;object-fit:cover!important;object-position:center 45%!important;
  }
 }
+
+/* Photographic thumbnails for daily health guide cards */
+.guide-card{min-width:0;overflow:hidden}
+.guide-card .guide-image{
+ display:block;width:112px;height:112px;max-width:100%;
+ object-fit:cover;object-position:center;border-radius:18px;
+ margin:0 auto 14px;box-shadow:0 7px 18px #164c4412;
+}
+@media(max-width:560px){
+ .guide-card .guide-image{width:112px;height:112px;border-radius:17px;margin-bottom:12px}
+}
