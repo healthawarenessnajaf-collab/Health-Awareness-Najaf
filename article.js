@@ -3,7 +3,7 @@ let C=null;
 try{if(!window.supabase?.createClient||!window.APP_CONFIG?.SUPABASE_URL||!window.APP_CONFIG?.SUPABASE_PUBLISHABLE_KEY)throw new Error('إعدادات خدمة المحتوى غير متاحة');C=window.supabase.createClient(APP_CONFIG.SUPABASE_URL,APP_CONFIG.SUPABASE_PUBLISHABLE_KEY);}catch(error){console.error('Supabase initialization:',error);}
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>d?new Date(d).toLocaleDateString('ar-IQ',{year:'numeric',month:'long',day:'numeric'}):'';
-function plainText(value){return esc(value).replace(/\r?\n/g,'<br>')}
+function plainText(value){return esc(value).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer" style="color:#167f78;text-decoration:underline;overflow-wrap:anywhere">$1</a>').replace(/\r?\n/g,'<br>')}
 async function load(){
  $('#year').textContent=new Date().getFullYear();
  if(!C){showError('خدمة المحتوى غير متاحة حالياً. يرجى المحاولة لاحقاً.');return;}
