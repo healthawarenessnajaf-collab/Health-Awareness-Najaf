@@ -841,3 +841,8 @@ footer small{color:#c1d9d3}
 .admin-category-label{display:inline-flex;align-items:center;width:max-content;max-width:100%;padding:3px 9px;border-radius:999px;background:#eaf5f2;color:#167f78;font-size:11px;font-weight:700;white-space:normal}
 .admin-filters #categoryFilter{min-width:175px}
 @media(max-width:640px){.admin-filters #categoryFilter{width:100%;min-width:0}}
+
+
+/* Directorate emblem in official news heading */
+.news-mark{overflow:hidden;padding:7px;background:#fff;border:1px solid var(--teal-line);}
+.news-mark img{display:block;width:100%;height:100%;object-fit:contain;border-radius:13px;}
