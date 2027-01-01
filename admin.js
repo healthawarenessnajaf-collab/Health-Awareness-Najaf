@@ -23,11 +23,11 @@ $('#logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
 async function loadCategories(){
  const {data,error}=await db.from('categories').select('id,name').eq('is_active',true).order('sort_order');
  if(error){msg($('#formMessage'),'تعذر تحميل الأقسام. تحقق من إعدادات قاعدة البيانات.',true);return}
- categories=data||[];$('#articleCategory').innerHTML=categories.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('');
+ categories=data||[];const options=categories.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('');$('#articleCategory').innerHTML=options;$('#categoryFilter').innerHTML='<option value="">كل التصنيفات</option>'+options;
 }
 async function loadArticles(){
  if(currentRole==='medical_reviewer')$('#reviewerQueue').innerHTML='<p class="admin-empty">جارٍ تحديث قائمة المراجعة…</p>';else $('#articleList').innerHTML='<p class="admin-empty">جارٍ تحديث القائمة…</p>';
- const {data,error}=await db.from('articles').select('id,title,slug,status,created_at,category_id,author_id').order('created_at',{ascending:false}).limit(200);
+ const {data,error}=await db.from('articles').select('id,title,slug,status,created_at,category_id,author_id,categories(name,slug)').order('created_at',{ascending:false}).limit(200);
  if(error){const target=currentRole==='medical_reviewer'?$('#reviewerQueue'):$('#articleList');target.innerHTML='<div class="reviewer-empty"><b>تعذر تحميل المواد</b><p>تحقق من اتصال قاعدة البيانات وصلاحيات الحساب، ثم حاول التحديث.</p></div>';if(currentRole==='medical_reviewer')$('#reviewerCount').textContent='—';return}
  allRows=data||[];
  $('#stats').innerHTML=[['كل المواد',allRows.length,'all'],['مسودات',allRows.filter(x=>x.status==='draft').length,'draft'],['بانتظار المراجعة',allRows.filter(x=>x.status==='review').length,'review'],['منشورة',allRows.filter(x=>x.status==='published').length,'published']].map(x=>'<div class="admin-stat-card"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+({all:'ضمن لوحة الإدارة',draft:'تحتاج إلى استكمال',review:'بانتظار المراجع الطبي',published:'متاحة للجمهور'}[x[2]])+'</small></div>').join('');
@@ -73,8 +73,8 @@ $('#reviewerApprove').onclick=async()=>{
 };
 
 function renderRows(){
- const f=$('#statusFilter').value,q=$('#articleSearch').value.trim().toLowerCase();
- const rows=allRows.filter(a=>(!f||a.status===f)&&(!q||(a.title+' '+a.slug).toLowerCase().includes(q)));
+ const f=$('#statusFilter').value,q=$('#articleSearch').value.trim().toLowerCase(),cat=$('#categoryFilter')?.value||'';
+ const rows=allRows.filter(a=>(!f||a.status===f)&&(!cat||a.category_id===cat)&&(!q||(a.title+' '+a.slug+' '+(a.categories?.name||'')).toLowerCase().includes(q)));
  $('#listCount').textContent=rows.length+' مادة';
  $('#articleList').innerHTML=rows.length?rows.map(a=>{
   const actions=[];
@@ -86,10 +86,10 @@ function renderRows(){
   const href='article.html?slug='+encodeURIComponent(a.slug);
   if(a.status==='published')actions.push('<a class="row-link" href="'+href+'" target="_blank" rel="noopener">معاينة</a>');
   if(a.status==='published')actions.push('<button data-action="copy" data-id="'+a.id+'">نسخ الرابط</button>');
-  return '<article class="admin-row"><div class="admin-row-main"><b>'+esc(a.title)+'</b><small dir="ltr">'+esc(a.slug)+'</small><span class="admin-status '+(statusClasses[a.status]||'')+'">'+esc(statusNames[a.status]||a.status)+'</span></div><div class="row-actions">'+actions.join('')+'</div></article>';
+  return '<article class="admin-row"><div class="admin-row-main"><b>'+esc(a.title)+'</b><small class="admin-category-label">'+esc(a.categories?.name||'بدون تصنيف')+'</small><small dir="ltr">'+esc(a.slug)+'</small><span class="admin-status '+(statusClasses[a.status]||'')+'">'+esc(statusNames[a.status]||a.status)+'</span></div><div class="row-actions">'+actions.join('')+'</div></article>';
  }).join(''):'<p class="admin-empty">لا توجد مواد تطابق البحث أو التصفية.</p>';
 }
-$('#statusFilter').onchange=renderRows;$('#articleSearch').oninput=renderRows;
+$('#statusFilter').onchange=renderRows;$('#categoryFilter').onchange=renderRows;$('#articleSearch').oninput=renderRows;
 document.querySelectorAll('.admin-tabs button').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='editor'&&currentRole==='medical_reviewer')return;switchTab(b.dataset.tab);if(b.dataset.tab==='editor')resetForm()});
 $('#newArticleBtn').onclick=()=>{resetForm();switchTab('editor')};
 function resetForm(){if(!$('#articleForm'))return;$('#articleForm').reset();$('#articleId').value='';$('#articleCover').dataset.existing='';$('#existingCoverNote').textContent='';$('#formTitle').textContent='إضافة مادة توعوية جديدة';msg($('#formMessage'),'');}
