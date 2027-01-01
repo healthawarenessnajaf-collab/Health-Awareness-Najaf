@@ -19,6 +19,28 @@ async function enter(user){
  $('#editorPane').hidden=true;$('#reviewerWorkspace').hidden=currentRole!=='medical_reviewer';document.querySelector('.admin-workspace').hidden=currentRole==='medical_reviewer';$('.admin-help').hidden=currentRole==='medical_reviewer';if(currentRole!=='medical_reviewer')await loadCategories();await loadArticles();
 }
 $('#loginForm').onsubmit=async e=>{e.preventDefault();msg($('#loginMessage'),'جارٍ التحقق من الحساب…');const {data,error}=await db.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#password').value});if(error){msg($('#loginMessage'),'تعذر تسجيل الدخول. تحقق من البيانات أو صلاحية الحساب.',true);return}await enter(data.user)};
+$('#forgotPasswordBtn').onclick=async()=>{
+ const email=$('#email').value.trim();
+ if(!email){msg($('#loginMessage'),'اكتب البريد الإلكتروني أولاً ثم اضغط نسيت كلمة المرور.',true);$('#email').focus();return}
+ msg($('#loginMessage'),'جارٍ إرسال رابط إعادة التعيين…');
+ const redirectTo=new URL('admin.html',location.href).href;
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo});
+ if(error){msg($('#loginMessage'),'تعذر إرسال الرابط. تحقق من البريد وإعدادات الاستعادة.',true);return}
+ msg($('#loginMessage'),'تم إرسال رابط جديد. افتحه ليعود بك إلى صفحة تعيين كلمة المرور.');
+};
+$('#recoveryForm').onsubmit=async e=>{
+ e.preventDefault();
+ const password=$('#newPassword').value,confirmPassword=$('#confirmPassword').value;
+ if(password.length<8){msg($('#recoveryMessage'),'كلمة المرور يجب أن تكون 8 أحرف على الأقل.',true);return}
+ if(password!==confirmPassword){msg($('#recoveryMessage'),'كلمتا المرور غير متطابقتين.',true);return}
+ msg($('#recoveryMessage'),'جارٍ تحديث كلمة المرور…');
+ const {error}=await db.auth.updateUser({password});
+ if(error){msg($('#recoveryMessage'),'تعذر تحديث كلمة المرور. أعد فتح أحدث رابط استعادة من بريدك.',true);return}
+ await db.auth.signOut();
+ $('#recoveryPanel').hidden=true;$('#loginPanel').hidden=false;
+ $('#password').value='';$('#newPassword').value='';$('#confirmPassword').value='';
+ msg($('#loginMessage'),'تم تغيير كلمة المرور بنجاح. سجّل الدخول بالرمز الجديد.');
+};
 $('#logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
 async function loadCategories(){
  const {data,error}=await db.from('categories').select('id,name').eq('is_active',true).order('sort_order');
@@ -138,5 +160,10 @@ $('#articleForm').onsubmit=async e=>{
  msg($('#formMessage'),'تم حفظ المادة كمسودة بنجاح.');
  resetForm();await loadArticles();switchTab('articles');
 };
-db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){$('#dashboard').hidden=true;$('#loginPanel').hidden=false}});
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==='PASSWORD_RECOVERY'){
+  $('#dashboard').hidden=true;$('#loginPanel').hidden=true;$('#recoveryPanel').hidden=false;
+ }
+ if(event==='SIGNED_OUT'){$('#dashboard').hidden=true;$('#recoveryPanel').hidden=true;$('#loginPanel').hidden=false}
+});
 loadSession();
