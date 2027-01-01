@@ -852,3 +852,7 @@ footer small{color:#c1d9d3}
 .news-heading .news-mark{display:none!important}
 .news-featured-empty .news-empty-logo{display:block;width:76px;height:76px;max-width:76px;max-height:76px;object-fit:contain;border-radius:50%;background:#fff;margin:0 auto 12px;}
 .news-featured-empty{min-height:205px;}
+
+.news-featured-empty .news-empty-logo{width:76px!important;height:76px!important;max-width:76px!important;max-height:76px!important;object-fit:contain!important;display:block!important;}
+.news-heading{padding-top:12px;}
+.news-section{scroll-margin-top:20px;}
