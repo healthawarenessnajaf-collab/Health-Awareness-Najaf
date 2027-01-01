@@ -111,11 +111,11 @@ document.querySelectorAll('.quiz-options button').forEach(button=>button.addEven
  feedback.textContent=button.dataset.answer==='correct'?'إجابة صحيحة. المضادات الحيوية لا تعالج الفيروسات، ولا تستخدم إلا بتوجيه طبي عند الحاجة.':'إجابة غير صحيحة. نزلات البرد غالباً فيروسية، والمضادات الحيوية لا تعالج الفيروسات.';
  feedback.className=button.dataset.answer==='correct'?'correct-answer':'wrong-answer';
 }));
-</script><script src="app.js"></script><script>
+</script><script src="app.js?v=20270102-news2"></script><script>
 let installPrompt=null;
 const installButton=document.getElementById('installApp');
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.hidden=false;});
 installButton.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true;});
 window.addEventListener('appinstalled',()=>{installButton.hidden=true;});
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=9',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.error('Service worker:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=10',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.error('Service worker:',err)));}
 </script></body></html>
