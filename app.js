@@ -43,7 +43,7 @@ async function loadNews(){
   return '<a class="article news-card" href="'+href+'">'+(cover?'<img class="article-cover" src="'+esc(cover)+'" alt="'+esc(a.title)+'" loading="lazy">':'<div class="news-card-placeholder" aria-hidden="true">✚</div>')+'<div class="article-content"><span>أخبار الدائرة · '+fmt(a.published_at)+'</span><h3>'+esc(a.title)+'</h3><p>'+esc(a.summary||'اقرأ تفاصيل الخبر كاملة.')+'</p><small class="read-more">اقرأ الخبر ←</small></div></a>';
  };
  if(!news.length){
-  featured.innerHTML='<div class="news-featured-empty"><span>✚</span><b>أخبار دائرة صحة النجف الأشرف</b><p>لا توجد أخبار منشورة حالياً. ستظهر الأخبار هنا بعد إضافة تصنيف «أخبار الدائرة» ونشر المواد المعتمدة من لوحة الإدارة.</p></div>';
+  featured.innerHTML='<div class="news-featured-empty"><img class="news-empty-logo" src="assets/logo.jpg?v=3" alt="شعار دائرة صحة النجف الأشرف" loading="lazy"><b>أخبار دائرة صحة النجف الأشرف</b><p>لا توجد أخبار منشورة حالياً. ستظهر الأخبار هنا بعد إضافة تصنيف «أخبار الدائرة» ونشر المواد المعتمدة من لوحة الإدارة.</p></div>';
   grid.innerHTML='<p class="news-empty">بانتظار نشر أول خبر رسمي.</p>';
   return;
  }
