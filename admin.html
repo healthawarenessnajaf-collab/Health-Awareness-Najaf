@@ -18,9 +18,18 @@
  <form id="loginForm">
   <label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" placeholder="name@example.com" required></label>
   <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" required></label>
-  <button class="admin-primary" type="submit">تسجيل الدخول</button><p id="loginMessage" class="admin-message" role="status"></p>
+  <button class="admin-primary" type="submit">تسجيل الدخول</button><button id="forgotPasswordBtn" class="admin-outline" type="button">نسيت كلمة المرور؟</button><p id="loginMessage" class="admin-message" role="status"></p>
  </form>
  <small class="admin-login-foot">الدخول مخصص للمدير والمحررين والمراجعين الطبيين المعتمدين.</small>
+</section>
+<section id="recoveryPanel" class="admin-panel login-panel" hidden>
+ <div class="admin-login-mark">✦</div><span class="admin-kicker">استعادة الحساب</span>
+ <h1>تعيين كلمة مرور جديدة</h1><p>أدخل كلمة المرور الجديدة لحساب المدير.</p>
+ <form id="recoveryForm">
+  <label>كلمة المرور الجديدة<input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="8 أحرف على الأقل" required></label>
+  <label>تأكيد كلمة المرور<input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="أعد كتابة كلمة المرور" required></label>
+  <button class="admin-primary" type="submit">حفظ كلمة المرور الجديدة</button><p id="recoveryMessage" class="admin-message" role="status"></p>
+ </form>
 </section>
 <section id="dashboard" hidden>
  <div class="admin-welcome" id="adminWelcome">
