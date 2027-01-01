@@ -846,3 +846,9 @@ footer small{color:#c1d9d3}
 /* Directorate emblem in official news heading */
 .news-mark{overflow:hidden;padding:7px;background:#fff;border:1px solid var(--teal-line);}
 .news-mark img{display:block;width:100%;height:100%;object-fit:contain;border-radius:13px;}
+
+
+/* Correctly sized Directorate logo in empty news state */
+.news-heading .news-mark{display:none!important}
+.news-featured-empty .news-empty-logo{display:block;width:76px;height:76px;max-width:76px;max-height:76px;object-fit:contain;border-radius:50%;background:#fff;margin:0 auto 12px;}
+.news-featured-empty{min-height:205px;}
