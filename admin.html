@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102f45"><title>إدارة منصة الوعي الصحي | دائرة صحة النجف</title>
-<link rel="icon" href="assets/logo.jpg?v=3"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/logo.jpg?v=3"><link rel="stylesheet" href="style.css?v=20270102-news2">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
 </head>
 <body class="admin-body">
@@ -42,9 +42,9 @@
   </section>
  </section>
  <section class="admin-workspace">
-  <div class="admin-workspace-head"><div><span class="admin-kicker">سير العمل</span><h2>المواد التوعوية</h2><p>تابع حالة المواد واتخذ الإجراء المناسب حسب صلاحيتك.</p></div><button id="newArticleBtn" class="admin-primary">＋ إضافة مادة جديدة</button></div>
+  <div class="admin-workspace-head"><div><span class="admin-kicker">الإعلام والمحتوى الرسمي</span><h2>إدارة الأخبار والمواد الصحية</h2><p>أضف أخبار دائرة صحة النجف ونشاطاتها، أو المواد التوعوية، وتابع مسار التدقيق والاعتماد والنشر.</p></div><button id="newArticleBtn" class="admin-primary">＋ إضافة مادة جديدة</button></div>
   <div class="admin-toolbar"><div class="admin-tabs"><button class="active" data-tab="articles">قائمة المواد</button><button data-tab="editor" id="editorTab">إضافة مادة</button></div>
-   <div class="admin-filters"><input id="articleSearch" type="search" placeholder="ابحث بعنوان المادة أو رابطها…"><select id="statusFilter" aria-label="تصفية حسب الحالة"><option value="">كل الحالات</option><option value="draft">مسودة</option><option value="review">بانتظار المراجعة</option><option value="approved">معتمدة</option><option value="published">منشورة</option><option value="archived">مؤرشفة</option></select></div>
+   <div class="admin-filters"><input id="articleSearch" type="search" placeholder="ابحث بعنوان المادة أو رابطها…"><select id="categoryFilter" aria-label="تصفية حسب التصنيف"><option value="">كل التصنيفات</option></select><select id="statusFilter" aria-label="تصفية حسب الحالة"><option value="">كل الحالات</option><option value="draft">مسودة</option><option value="review">بانتظار المراجعة</option><option value="approved">معتمدة</option><option value="published">منشورة</option><option value="archived">مؤرشفة</option></select></div>
   </div>
   <section id="articlesTab" class="admin-panel admin-inner-panel"><div class="admin-list-head"><h3>قائمة المواد</h3><span id="listCount">0 مادة</span></div><div id="articleList" class="admin-list" aria-live="polite"><p class="admin-empty">جارٍ تحميل المواد…</p></div></section>
   <section id="editorPane" class="admin-panel admin-inner-panel" hidden>
@@ -53,17 +53,17 @@
     <input id="articleId" type="hidden">
     <label class="field-wide">عنوان المادة<input id="articleTitle" maxlength="180" placeholder="مثال: طرق الوقاية من الإنفلونزا" required></label>
     <label>الرابط المختصر<input id="articleSlug" maxlength="180" placeholder="influenza-prevention" required pattern="[a-z0-9-]+"><small>أحرف إنجليزية صغيرة وأرقام وشرطة فقط.</small></label>
-    <label>القسم الصحي<select id="articleCategory" required></select></label>
+    <label>تصنيف المحتوى<select id="articleCategory" required></select><small>اختر «أخبار دائرة صحة النجف الأشرف» للأخبار والنشاطات الرسمية.</small></label>
     <label class="field-wide">صورة الغلاف (اختياري)<input id="articleCover" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG أو PNG أو WEBP، وبحجم لا يتجاوز 5 ميغابايت.</small><span id="existingCoverNote" class="admin-file-note"></span></label>
     <label class="field-wide">ملخص المادة<textarea id="articleSummary" rows="3" maxlength="500" placeholder="اكتب ملخصاً واضحاً يظهر في بطاقة المادة…"></textarea></label>
     <label class="field-wide">المحتوى الكامل<textarea id="articleBody" rows="12" placeholder="اكتب المحتوى التوعوي بفقرات واضحة…" required></textarea></label>
     <div class="admin-form-actions field-wide"><button class="admin-primary" type="submit">حفظ كمسودة</button><p id="formMessage" class="admin-message" role="status"></p></div>
    </form>
-   <p class="admin-note">مسار الاعتماد: المحرر يجهّز المادة ويرسلها للمراجعة، المراجع الطبي يعتمدها، ثم ينشرها المدير.</p>
+   <p class="admin-note">مسار النشر: مسودة ← مراجعة وتدقيق ← اعتماد ← نشر نهائي من المدير. لا تظهر الأخبار للزوار قبل النشر.</p>
   </section>
  </section>
  <div class="admin-help"><b>تذكير بسير العمل</b><span>مسودة ← مراجعة طبية ← اعتماد ← نشر</span></div>
 </section>
 </main>
-<script src="admin.js"></script>
+<script src="admin.js?v=20270102-news2"></script>
 </body></html>
