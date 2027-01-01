@@ -7,7 +7,13 @@ const statusClasses={draft:'draft',review:'review',approved:'approved',published
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function msg(el,t,bad=false){el.textContent=t;el.classList.toggle('error',bad)}
 function switchTab(name){document.querySelectorAll('.admin-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));$('#articlesTab').hidden=name!=='articles';$('#editorPane').hidden=name!=='editor'}
-async function loadSession(){const {data:{session}}=await db.auth.getSession();if(session)await enter(session.user)}
+function showRecovery(){ $('#dashboard').hidden=true;$('#loginPanel').hidden=true;$('#recoveryPanel').hidden=false; }
+function isRecoveryUrl(){const value=(location.hash||'')+' '+location.search;return /type=recovery/i.test(value);}
+async function loadSession(){
+ const {data:{session}}=await db.auth.getSession();
+ if(isRecoveryUrl()&&session){showRecovery();return}
+ if(session)await enter(session.user);
+}
 async function enter(user){
  currentUser=user;currentRole=user.app_metadata?.role||null;
  if(!['admin','editor','medical_reviewer'].includes(currentRole)){await db.auth.signOut();msg($('#loginMessage'),'هذا الحساب غير مخوّل لدخول لوحة الإدارة.',true);return}
@@ -161,9 +167,7 @@ $('#articleForm').onsubmit=async e=>{
  resetForm();await loadArticles();switchTab('articles');
 };
 db.auth.onAuthStateChange((event,session)=>{
- if(event==='PASSWORD_RECOVERY'){
-  $('#dashboard').hidden=true;$('#loginPanel').hidden=true;$('#recoveryPanel').hidden=false;
- }
+ if(event==='PASSWORD_RECOVERY'){showRecovery();}
  if(event==='SIGNED_OUT'){$('#dashboard').hidden=true;$('#recoveryPanel').hidden=true;$('#loginPanel').hidden=false}
 });
 loadSession();
