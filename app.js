@@ -30,12 +30,12 @@ async function loadNews(){
  const grid=$('#newsGrid'),featured=$('#newsFeatured');
  if(!grid||!featured||!C)return;
  const {data,error}=await C.from('articles')
-  .select('id,title,slug,summary,body,cover_image_path,published_at,categories(name)')
+  .select('id,title,slug,summary,body,cover_image_path,published_at,categories(name,slug)')
   .eq('status','published').order('published_at',{ascending:false}).limit(100);
  if(error){console.error('News query:',error);grid.innerHTML='<p class="news-empty">تعذر تحميل الأخبار حالياً. يرجى المحاولة لاحقاً.</p>';return;}
  const news=(data||[]).filter(a=>{
   const category=norm(a.categories?.name||'');
-  return category.includes('اخبار الدائره')||category.includes('اخبار دائره صحه النجف')||category==='الاخبار'||category==='اخبار';
+  return a.categories?.slug==='directorate-news'||category.includes('اخبار الدائره')||category.includes('اخبار دائره صحه النجف');
  });
  const card=a=>{
   const cover=a.cover_image_path?C.storage.from('health-media').getPublicUrl(a.cover_image_path).data.publicUrl:'';
