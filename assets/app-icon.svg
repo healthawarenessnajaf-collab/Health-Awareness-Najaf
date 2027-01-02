@@ -1,9 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="96" fill="#fff"/>
-<circle cx="256" cy="256" r="232" fill="#fff" stroke="#087a3d" stroke-width="18"/>
-<circle cx="256" cy="256" r="210" fill="none" stroke="#dce9df" stroke-width="3"/>
-<path d="M399 160a163 163 0 1 0 0 192a145 145 0 1 1 0-192" fill="#c51d2b"/>
-<g fill="#07883b"><ellipse cx="256" cy="175" rx="23" ry="48"/><ellipse cx="216" cy="190" rx="20" ry="43" transform="rotate(-35 216 190)"/><ellipse cx="296" cy="190" rx="20" ry="43" transform="rotate(35 296 190)"/><ellipse cx="187" cy="221" rx="18" ry="38" transform="rotate(-58 187 221)"/><ellipse cx="325" cy="221" rx="18" ry="38" transform="rotate(58 325 221)"/><ellipse cx="181" cy="255" rx="17" ry="34" transform="rotate(-78 181 255)"/><ellipse cx="331" cy="255" rx="17" ry="34" transform="rotate(78 331 255)"/></g>
-<path d="M256 219v150" stroke="#07883b" stroke-width="17" stroke-linecap="round"/><path d="M256 249c65-22 69 24 20 32c-54 9-49 42 3 42c45 0 42 29-2 34c-23 3-34 12-21 23" fill="none" stroke="#d8a52e" stroke-width="15" stroke-linecap="round"/>
-<g fill="#087536" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle"><text x="256" y="78" font-size="25">وزارة الصحة العراقية</text><text x="256" y="452" font-size="24">دائرة صحة النجف الأشرف</text></g>
+<rect width="512" height="512" rx="90" fill="#fff"/>
+<circle cx="256" cy="256" r="238" fill="#fff" stroke="#087b35" stroke-width="18"/>
+<circle cx="256" cy="256" r="222" fill="none" stroke="#d9e8dc" stroke-width="2"/>
+<path d="M397 158a164 164 0 1 0 0 196a145 145 0 1 1 0-196" fill="#c51f2b"/>
+<g fill="#07883b" stroke="#056b2c" stroke-width="2">
+<ellipse cx="256" cy="177" rx="27" ry="49"/>
+<ellipse cx="216" cy="192" rx="22" ry="46" transform="rotate(-38 216 192)"/>
+<ellipse cx="296" cy="192" rx="22" ry="46" transform="rotate(38 296 192)"/>
+<ellipse cx="185" cy="224" rx="20" ry="42" transform="rotate(-57 185 224)"/>
+<ellipse cx="327" cy="224" rx="20" ry="42" transform="rotate(57 327 224)"/>
+<ellipse cx="180" cy="260" rx="19" ry="38" transform="rotate(-78 180 260)"/>
+<ellipse cx="332" cy="260" rx="19" ry="38" transform="rotate(78 332 260)"/>
+</g>
+<path d="M256 220v151" stroke="#07883b" stroke-width="20" stroke-linecap="round"/>
+<path d="M257 251c68-23 72 23 20 33c-54 10-51 42 4 43c47 1 43 30-2 35c-26 3-35 13-21 24" fill="none" stroke="#d7a52b" stroke-width="17" stroke-linecap="round"/>
+<path d="M220 379l36-9l38 9l-38 8z" fill="#07883b"/>
+<g fill="#087536" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle">
+<text x="256" y="92" font-size="29">وزارة الصحة العراقية</text>
+<text x="256" y="445" font-size="27">دائرة صحة النجف الأشرف</text>
+</g>
 </svg>
