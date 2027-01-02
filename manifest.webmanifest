@@ -12,7 +12,7 @@
   "theme_color": "#167f78",
   "icons": [
     {
-      "src": "assets/app-icon.jpg?v=1",
+      "src": "assets/logo.jpg?v=10",
       "sizes": "256x256",
       "type": "image/jpeg",
       "purpose": "any maskable"
